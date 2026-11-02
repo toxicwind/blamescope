@@ -11,7 +11,12 @@
  */
 import { $ } from "bun";
 
-const token = (await $`secretsmith env 2>/dev/null | grep "^FREEINFERENCE_API_KEY=" | cut -d= -f2- | tr -d '"' | head -1`).text().trim();
+const keyringFetch = Bun.spawnSync(["python3", "-c",
+  "import subprocess; r = subprocess.run(['secretsmith','env'], capture_output=True, text=True); " +
+  "print([l.split('=',1)[1].strip().strip(chr(34)).strip(chr(39)) " +
+  "for l in r.stdout.splitlines() if l.startswith('FREEINFERENCE_API_KEY=')][0])",
+]);
+const token = keyringFetch.stdout.toString().trim();
 if (token.length < 20) { console.error("no key"); process.exit(2); }
 
 interface Scenario { name: string; args: string; }

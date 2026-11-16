@@ -2,7 +2,7 @@
 /**
  * scrub-audit — LIVE-TRAFFIC audit for den-call's secret scrubbing.
  *
- * The estate's audit doctrine: declared ≠ observed. A scrubber is audited by
+ * The Pens's audit doctrine: declared ≠ observed. A scrubber is audited by
  * firing REAL traffic through it and asserting on the OUTPUT BYTES — never by
  * reading its source. 6 scenarios, each a real run; pass = zero key-shaped
  * bytes in output; fail = leak.
